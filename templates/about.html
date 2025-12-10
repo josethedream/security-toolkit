@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Security Toolkit - About Me{% endblock %}
+
+{% block content %}
+<div class="container about-container">
+    <h1>About Me</h1>
+    
+    <div class="about-card">
+        <div class="profile-section">
+            <div class="profile-image">
+                <!-- Developer profile image -->
+                <img src="{{ url_for('static', filename='images/profile-placeholder.png') }}" alt="Developer Profile">
+            </div>
+            
+            <div class="profile-info">
+                <h2>Jose Mercedes</h2>
+                <p class="title">Cybersecurity Student &amp; Web Developer</p>
+                <p class="contact">
+                    <!-- Updated email address per user request -->
+                    <a href="mailto:jamerced@utica.edu">jamerced@utica.edu</a>
+                </p>
+                <div class="social-links">
+                    <!-- Update social links to reflect current GitHub and LinkedIn profiles -->
+                    <a href="https://github.com/josethedream/josethedream" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/jose-mercedes-14aa8b385" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-content">
+            <h3>About This Project</h3>
+            <p>
+                Security Toolkit is a Flask‑based web application that provides various security and utility tools including
+                QR code generation, IP address reputation checking, and email breach detection.
+            </p>
+            <p>
+                This project was developed as part of a learning exercise to demonstrate Flask web application development
+                and the integration of various security APIs. It combines practical security utilities into one cohesive toolset.
+            </p>
+            
+            <h3>My Background</h3>
+            <p>
+                I am a second‑year student at Utica University majoring in Cybersecurity. I have a passion for creating tools that help
+                people stay safe online and enjoy exploring the intersection of security and web development. My coursework and projects
+                have given me experience with networking concepts, system administration, and secure coding practices.
+            </p>
+            
+            <h3>Skills &amp; Technologies</h3>
+            <div class="skills-section">
+                <div class="skill-category">
+                    <h4>Programming Languages</h4>
+                    <ul>
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                        <li>HTML/CSS</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Frameworks &amp; Tools</h4>
+                    <ul>
+                        <li>Flask</li>
+                        <li>Git &amp; GitHub</li>
+                        <li>RESTful APIs</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>Security Knowledge</h4>
+                    <ul>
+                        <li>Network Security</li>
+                        <li>Web Application Security</li>
+                        <li>Security Best Practices</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Contact Me</h3>
+            <p>
+                Feel free to reach out if you have any questions about this project or if you'd like to collaborate
+                on future security‑related projects.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

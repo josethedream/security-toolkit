@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Security Toolkit - Email Breach Check{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Email Breach Check</h1>
+    <p>Enter your email address to see if it has appeared in known data breaches.</p>
+
+    <form method="POST" class="email-form">
+        <div class="form-group">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required
+                   placeholder="your.email@example.com" class="form-control">
+        </div>
+        <button type="submit" class="btn">Check Email</button>
+    </form>
+
+    {% if result %}
+    <div class="email-result {% if result.breaches %}compromised{% else %}clean{% endif %}">
+        <h2>Results for {{ result.email }}</h2>
+        {% if result.breaches %}
+        <p>⚠️ Your email has been found in the following breach{{ 'es' if result.breaches|length > 1 else '' }}:</p>
+        <ul class="breach-list">
+            {% for breach in result.breaches %}
+            <li>
+                <h3>{{ breach.name }}</h3>
+                <p><strong>Date:</strong> {{ breach.date }}</p>
+                <p>{{ breach.description }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="advice">It is strongly recommended that you change your password and enable two‑factor authentication.</p>
+        {% else %}
+        <p>✅ No breaches were found for this email.</p>
+        <p>Your email address does not appear in our simulated breach database.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error-message">
+        <p>{{ error }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

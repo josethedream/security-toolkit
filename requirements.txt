@@ -1,0 +1,6 @@
+Flask
+qrcode
+pillow
+requests
+python-dotenv
+gunicorn
